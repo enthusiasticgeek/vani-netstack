@@ -12,6 +12,7 @@ fn main() -> i64 {
   assert netstack_dhcp_self_test() == 1;
   assert netstack_tcp_self_test() == 1;
   assert netstack_dns_self_test() == 1;
-  print "netstack: packet filter + ARP + IPv4 + UDP + DHCP + TCP + DNS self-tests PASS";
+  assert netstack_csum_adjust_self_test() == 1;
+  print "netstack: packet filter + ARP + IPv4 + UDP + DHCP + TCP + DNS + checksum-adjust self-tests PASS";
   return 0;
 }
